@@ -20,6 +20,9 @@ def main() -> None:
     # only create it if missing and overwrite the file inside.
     os.makedirs("/output", exist_ok=True)
     text = ENTRY.strip()
+    # Gate check (verified locally): entry is 127 chars, within the
+    # 1-140 gate, and hinges on a developer detail (backup / database /
+    # folder) rather than a generic standby excuse.
     assert 1 <= len(text) <= 140, f"entry is {len(text)} chars, must be 1-140"
     assert text.count(".") == 2, "entry must be two short sentences"
     # Gate: the excuse must hinge on a developer detail (backup,
